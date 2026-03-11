@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-cormorant);
 
-  --color-stone-950: #120b0a;
-  /* Almost black but warm */
-  --color-stone-900: #1C110F;
-  /* Deepest brown */
-  --color-stone-800: #2C1B18;
-  /* Deep brown */
-  --color-stone-100: #F5F5DC;
-  /* Cream */
-  --color-stone-200: #e8e6d1;
-  /* Muted cream */
-  --color-amber-400: #E6B981;
-  /* Lighter Gold */
-  --color-amber-500: #D4A373;
-  /* Sand / Gold */
-  --color-amber-600: #B58452;
-  /* Darker Gold for hover effects */
+  /* Warm cream & wheat palette */
+  --color-cream-50:  #FDFAF5;
+  --color-cream-100: #F8F2E6;
+  --color-cream-200: #F0E4CC;
+  --color-cream-300: #E5D0AD;
+
+  --color-brown-900: #1E0E05;
+  --color-brown-800: #2C1A0E;
+  --color-brown-700: #3D2314;
+  --color-brown-600: #5C3420;
+  --color-brown-500: #7A4A2E;
+  --color-brown-400: #9B6545;
+
+  --color-wheat-400: #E8A43A;
+  --color-wheat-500: #D4851A;
+  --color-wheat-600: #B86D10;
+
+  --color-terra-400: #D4895A;
+  --color-terra-500: #C4775A;
+  --color-terra-600: #A85E42;
 }
 
 @layer utilities {
@@ -27,38 +31,51 @@
     text-wrap: balance;
   }
 
-  .noise-bg {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+  .flour-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
   }
 
-  .glass-panel {
-    background: rgba(28, 17, 15, 0.5);
+  .warm-glass {
+    background: rgba(248, 242, 230, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 133, 26, 0.15);
+  }
+
+  .warm-glass-dark {
+    background: rgba(44, 26, 14, 0.55);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(212, 163, 115, 0.1);
+    border: 1px solid rgba(232, 164, 58, 0.15);
   }
 
-  .glass-nav {
-    background: linear-gradient(to bottom, rgba(18, 11, 10, 0.9) 0%, rgba(18, 11, 10, 0) 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  .sticky-nav {
+    background: rgba(253, 250, 245, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 133, 26, 0.12);
   }
 
-  .text-outline {
-    -webkit-text-stroke: 1px rgba(245, 245, 220, 0.3);
+  .text-stroke-brown {
+    -webkit-text-stroke: 1.5px rgba(44, 26, 14, 0.25);
     color: transparent;
+  }
+
+  .tag-pill {
+    background: rgba(212, 133, 26, 0.1);
+    border: 1px solid rgba(212, 133, 26, 0.3);
+    color: var(--color-wheat-600);
   }
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-stone-950);
-  color: var(--color-stone-100);
+  background-color: var(--color-cream-50);
+  color: var(--color-brown-800);
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-amber-500);
-  color: var(--color-stone-950);
+  background: var(--color-wheat-400);
+  color: var(--color-brown-900);
 }

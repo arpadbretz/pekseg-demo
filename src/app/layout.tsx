@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { DM_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Coffee Shop - Kézműves Kávézó",
-  description: "Újhullámos kávézó, helyben sült sütemények, kézműves pörkölés.",
+  title: "Arany Búzakalász Pékség – Frissen Sütve Minden Reggel",
+  description: "Kézműves pékség, ahol minden kenyér, kalács és sütemény hagyományos receptek alapján, szeretettel készül.",
 };
 
 export default function RootLayout({
@@ -26,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="hu" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${playfair.variable} antialiased bg-stone-900 text-stone-100 font-sans`}
+        className={`${dmSans.variable} ${cormorant.variable} antialiased`}
       >
         <LenisProvider>
           {children}
